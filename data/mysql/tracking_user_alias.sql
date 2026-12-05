@@ -8,7 +8,8 @@ CREATE TABLE `tracking_user_alias` (
 
 
 ALTER TABLE `tracking_user_alias`
-  ADD PRIMARY KEY (`id`);
+  ADD PRIMARY KEY (`id`),
+  ADD INDEX `idx_tracking_user_alias_site_anonymous` (`site_id`, `anonymous_id`);
 
 ALTER TABLE `tracking_user_alias`
   MODIFY `id` int NOT NULL AUTO_INCREMENT;
