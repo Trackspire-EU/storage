@@ -22,6 +22,9 @@ CREATE TABLE `bot_observations`
     `detected_header_heuristics` tinyint(1)      NOT NULL DEFAULT 0,
     `detected_rate_anomaly`      tinyint(1)      NOT NULL DEFAULT 0,
     `is_datacenter_asn`          tinyint(1)      NOT NULL DEFAULT 0,
+    `bot_name`         varchar(100)             DEFAULT NULL,
+    `bot_operator`     varchar(100)             DEFAULT NULL,
+    `bot_purpose`      varchar(20)              DEFAULT NULL,
     PRIMARY KEY (`id`),
     KEY `idx_bot_observations_site_occurred` (`site_id`, `occurred_on`)
 ) ENGINE = InnoDB
