@@ -3,6 +3,9 @@ CREATE TABLE `sites`
     `site_id`                 int          NOT NULL,
     `organization_id`         varchar(8)   NOT NULL,
     `name`                    varchar(255) NOT NULL,
+    -- `web` is identified by `domain`, `mobile` by its rows in `site_app_identifiers`
+    `type`                    enum ('web','mobile') NOT NULL DEFAULT 'web',
+    -- Mobile sites keep their first app identifier here as a display name
     `domain`                  varchar(255) NOT NULL,
     `created_at`              datetime     NOT NULL DEFAULT CURRENT_TIMESTAMP,
     `updated_at`              datetime              DEFAULT NULL ON UPDATE CURRENT_TIMESTAMP,
