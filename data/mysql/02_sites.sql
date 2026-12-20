@@ -14,8 +14,15 @@ CREATE TABLE `sites`
     `public`                  tinyint(1)   NOT NULL DEFAULT '0',
     `block_bots`              tinyint(1)   NOT NULL DEFAULT '1',
 
+    -- Traffic the site drops: IPs (single, CIDR or range), countries, ASNs, path and hostname globs,
+    -- query parameters (`name` or `name=glob`) and user agent substrings
     `excluded_ips`            json         NOT NULL DEFAULT (json_array()),
     `excluded_countries`      json         NOT NULL DEFAULT (json_array()),
+    `excluded_asns`           json         NOT NULL DEFAULT (json_array()),
+    `excluded_paths`          json         NOT NULL DEFAULT (json_array()),
+    `excluded_query_params`   json         NOT NULL DEFAULT (json_array()),
+    `excluded_hostnames`      json         NOT NULL DEFAULT (json_array()),
+    `excluded_user_agents`    json         NOT NULL DEFAULT (json_array()),
 
     `web_vitals`              tinyint(1)   NOT NULL DEFAULT '0',
     `track_errors`            tinyint(1)   NOT NULL DEFAULT '0',
