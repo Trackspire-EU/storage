@@ -25,6 +25,13 @@ CREATE TABLE `bot_observations`
     `bot_name`         varchar(100)             DEFAULT NULL,
     `bot_operator`     varchar(100)             DEFAULT NULL,
     `bot_purpose`      varchar(20)              DEFAULT NULL,
+    -- Evidence behind the verdict: the request's network, the client signals and the anomaly rules that fired
+    `detected_bot_asn`           tinyint(1)      NOT NULL DEFAULT 0,
+    `asn`              int unsigned             DEFAULT NULL,
+    `client_bot_score` tinyint unsigned         DEFAULT NULL,
+    `client_signal_mask` smallint unsigned      DEFAULT NULL,
+    `anomaly_score`    smallint unsigned NOT NULL DEFAULT 0,
+    `anomaly_reasons`  varchar(512)             DEFAULT NULL,
     PRIMARY KEY (`id`),
     KEY `idx_bot_observations_site_occurred` (`site_id`, `occurred_on`)
 ) ENGINE = InnoDB
