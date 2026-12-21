@@ -4,6 +4,7 @@ CREATE TABLE `users`
     `email`       varchar(100) NOT NULL,
     `password`    varchar(255)          DEFAULT NULL,
     `email_verified_at` datetime        DEFAULT NULL,
+    `name`        varchar(100)          DEFAULT NULL,
     `is_active`   tinyint(1)   NOT NULL DEFAULT '1',
     `last_active` datetime              DEFAULT NULL,
     `created_at`  datetime     NOT NULL DEFAULT CURRENT_TIMESTAMP,
