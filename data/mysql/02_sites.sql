@@ -35,7 +35,8 @@ CREATE TABLE `sites`
     `track_copy`              tinyint(1)   NOT NULL DEFAULT '0',
     `track_form_interactions` tinyint(1)   NOT NULL DEFAULT '0',
     `track_heatmap`           tinyint(1)   NOT NULL DEFAULT '0',
-    `salt_user_ids`           tinyint(1)   NOT NULL DEFAULT '0'
+    -- On by default: the visitor hash then changes every UTC day, so visitors are not recognised across days
+    `salt_user_ids`           tinyint(1)   NOT NULL DEFAULT '1'
 ) ENGINE = InnoDB
   DEFAULT CHARSET = utf8mb4
   COLLATE = utf8mb4_0900_ai_ci;
